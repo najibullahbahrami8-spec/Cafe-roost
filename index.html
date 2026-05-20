@@ -1,0 +1,655 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Roots Cafe | Al Seef Dubai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f5',
+                            100: '#fbeee6',
+                            200: '#f5dacb',
+                            300: '#eabda4',
+                            400: '#db9975',
+                            500: '#cf794f',
+                            600: '#c1603c',
+                            700: '#a14c30',
+                            800: '#813e2a',
+                            900: '#693425',
+                            950: '#1c0c08', // Ultra Dark Brown
+                        },
+                        gold: {
+                            400: '#F0C27B',
+                            500: '#D4AF37',
+                            600: '#AA7C11'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Playfair Display', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #F0C27B 0%, #AA7C11 100%);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F0C27B 0%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Glowing effects */
+        .glow-card:hover {
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-4px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-coffee-950 text-stone-100 font-sans overflow-x-hidden">
+
+    <!-- SELLER CONTROL PANEL (Hidden in production or easy download) -->
+    <div id="sellerPanel" class="fixed bottom-6 right-6 z-50 bg-stone-900 border border-gold-500/50 p-4 rounded-2xl shadow-2xl max-w-sm backdrop-blur-md transition-all duration-300">
+        <div class="flex items-center justify-between mb-3 border-b border-stone-800 pb-2">
+            <span class="text-xs font-bold text-gold-400 tracking-wider uppercase flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> White-Label Seller Panel
+            </span>
+            <button onclick="togglePanel()" class="text-stone-400 hover:text-white transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p class="text-xs text-stone-300 mb-3">You can sell this site directly! Press the button below to download the absolute clean HTML file without this control box.</p>
+        <button onclick="downloadCleanCode()" class="w-full py-2 px-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-400 text-stone-950 font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-gold-600/20">
+            <i data-lucide="download" class="w-4 h-4"></i> Export Clean Site (No Brand/Watermarks)
+        </button>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-950/80 backdrop-blur-md border-b border-stone-900 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-gold-500 flex items-center justify-center bg-coffee-900/40 shadow-inner">
+                    <i data-lucide="coffee" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-widest text-gold-400 block uppercase">The Roots</span>
+                    <span class="text-[10px] tracking-[0.3em] text-stone-400 block uppercase -mt-1">Cafe • Dubai</span>
+                </div>
+            </a>
+
+            <!-- Nav Items (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="text-stone-300 hover:text-gold-400 transition">About</a>
+                <a href="#menu" class="text-stone-300 hover:text-gold-400 transition">Our Menu</a>
+                <a href="#reviews" class="text-stone-300 hover:text-gold-400 transition">Reviews</a>
+                <a href="#contact" class="text-stone-300 hover:text-gold-400 transition">Visit Us</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="openBooking()" class="hidden sm:flex items-center gap-2 py-2 px-5 bg-stone-900 border border-gold-500/30 hover:border-gold-500 rounded-full text-xs text-gold-400 transition duration-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Book a Table
+                </button>
+                <a href="tel:+97143338631" class="w-10 h-10 rounded-full bg-gold-500 hover:bg-gold-400 text-stone-950 flex items-center justify-center transition shadow-lg shadow-gold-500/15">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-stone-300 hover:text-white transition">
+                    <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobileDrawer" class="fixed inset-0 z-30 bg-coffee-950 pt-24 px-6 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="flex flex-col gap-6 text-xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="border-b border-stone-900 pb-3 text-stone-300">About</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="border-b border-stone-900 pb-3 text-stone-300">Our Menu</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="border-b border-stone-900 pb-3 text-stone-300">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="border-b border-stone-900 pb-3 text-stone-300">Visit Us</a>
+            <button onclick="openBooking(); toggleMobileMenu();" class="mt-4 w-full py-3 bg-gradient-to-r from-gold-500 to-gold-600 text-stone-950 font-bold rounded-xl text-sm transition">
+                Book a Table
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+        <!-- Background Overlay / Animated gradient -->
+        <div class="absolute inset-0 bg-radial-gradient from-coffee-900/20 via-coffee-950 to-coffee-950 z-0"></div>
+        <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2078&auto=format&fit=crop');"></div>
+        
+        <!-- Animated Steam Effect background -->
+        <div class="absolute inset-0 pointer-events-none z-1">
+            <svg class="absolute bottom-0 left-1/4 w-96 h-96 text-gold-500/5 animate-pulse filter blur-xl" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M40,-53C54.8,-42,72,-31.6,79.5,-16.9C87.1,-2.3,85,16.7,76.5,31.7C68.1,46.7,53.2,57.7,37,64.3C20.8,70.9,3.3,73.1,-15.7,70.2C-34.7,67.3,-55.1,59.3,-67.2,44.7C-79.3,30,-83.1,8.7,-78.3,-10.1C-73.6,-28.9,-60.2,-45.3,-44.6,-56C-28.9,-66.7,-11,-71.7,2.1,-74.6C15.1,-77.5,30.3,-78.3,40,-53Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Info Content -->
+            <div class="lg:col-span-7 text-center lg:text-left" data-aos="fade-up" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs tracking-widest uppercase mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping"></span>
+                    Dubai's Finest Hidden Oasis
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                    Premium Brews, <br>
+                    <span class="text-gold-gradient">Al Seef Heritage</span> Vibe
+                </h1>
+                <p class="text-stone-300 text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Escape the bustle of the city and unwind in the peaceful, historical Creek-side harbor of Dubai. Excellent coffee, fresh bakery, and memorable moments.
+                </p>
+
+                <!-- Actions / Badges -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+                    <button onclick="openBooking()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-400 text-stone-950 font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-gold-600/20 flex items-center justify-center gap-2">
+                        Reserve Your Space <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-stone-900 border border-stone-800 hover:border-gold-500/40 text-stone-300 hover:text-white rounded-full transition flex items-center justify-center gap-2">
+                        Explore Menu <i data-lucide="arrow-down-right" class="w-4 h-4 text-gold-400"></i>
+                    </a>
+                </div>
+
+                <!-- Google Rating Stat Badge -->
+                <div class="flex items-center justify-center lg:justify-start gap-8 border-t border-stone-900 pt-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl font-bold text-gold-400">4.8</span>
+                        <div>
+                            <div class="flex text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-[11px] text-stone-400">260+ Google Reviews</span>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-stone-800"></div>
+                    <div>
+                        <span class="text-sm font-semibold text-emerald-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Open Now
+                        </span>
+                        <span class="text-[11px] text-stone-400 block">Al Seef Creek, Dubai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Interactive Feature -->
+            <div class="lg:col-span-5 relative" data-aos="fade-left" data-aos-duration="1200">
+                <!-- Glowing Backdrop behind coffee image -->
+                <div class="absolute -inset-4 bg-gold-500/10 rounded-full blur-3xl opacity-60"></div>
+                <!-- Main Aesthetic Cafe Frame -->
+                <div class="relative rounded-2xl overflow-hidden border border-stone-800 bg-stone-900/50 p-4 backdrop-blur-sm group">
+                    <div class="aspect-square w-full rounded-xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1974&auto=format&fit=crop" 
+                             alt="Roots Cafe Premium Specialty Coffee" 
+                             class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out">
+                        <!-- Watermark/Badge Overlay on Image -->
+                        <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-stone-950/80 backdrop-blur-md border border-stone-800/80 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">The Signature Creek Latte</h3>
+                                <p class="text-[11px] text-gold-400">Premium Single Origin Roast</p>
+                            </div>
+                            <span class="text-sm font-bold text-white">AED 24</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY HIGHLIGHTS / COZY INFO -->
+    <section id="about" class="py-24 bg-stone-950 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-bold text-gold-400 tracking-widest uppercase">The Heritage Experience</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">A Haven of Tranquility</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-4 font-light leading-relaxed">
+                    Nestled in the beautiful old Al Seef area on the banks of Dubai Creek. Roots Cafe blends the rich, authentic history of Dubai's past with state-of-the-art specialty coffee.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-8 rounded-2xl glow-card transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6">
+                        <i data-lucide="anchor" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Historical Creek View</h3>
+                    <p class="text-stone-400 text-sm font-light leading-relaxed">
+                        Enjoy your brew with views of the traditional dhows passing by in Dubai's premier heritage promenade.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-8 rounded-2xl glow-card transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Fresh Specialty Beans</h3>
+                    <p class="text-stone-400 text-sm font-light leading-relaxed">
+                        Hand-selected single origin beans curated and roasted to perfection, delivering rich, smooth, and vibrant profiles.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-stone-900/40 border border-stone-800 p-8 rounded-2xl glow-card transition" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6">
+                        <i data-lucide="moon" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Quiet & Peaceful Study Haven</h3>
+                    <p class="text-stone-400 text-sm font-light leading-relaxed">
+                        A cozy sanctuary to read, study, or host a casual meeting, far away from the city's frantic pace.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MENU SECTION -->
+    <section id="menu" class="py-24 bg-stone-900/20 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-12">
+                <div data-aos="fade-right">
+                    <span class="text-xs font-bold text-gold-400 tracking-widest uppercase">Freshly Prepared Daily</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">Explore Our Signatures</h2>
+                </div>
+                <!-- Interactive Tabs for Menu Categories -->
+                <div class="flex gap-2 mt-6 md:mt-0 overflow-x-auto w-full md:w-auto pb-2" data-aos="fade-left">
+                    <button onclick="switchCategory('coffee')" id="btn-coffee" class="menu-tab-btn active px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition bg-gold-500 text-stone-950">
+                        Specialty Coffee
+                    </button>
+                    <button onclick="switchCategory('bakery')" id="btn-bakery" class="menu-tab-btn px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition bg-stone-900 text-stone-400 hover:text-white border border-stone-800">
+                        Bakery & Muffins
+                    </button>
+                    <button onclick="switchCategory('all-day')" id="btn-all-day" class="menu-tab-btn px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition bg-stone-900 text-stone-400 hover:text-white border border-stone-800">
+                        All Day Dining
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Coffee Category (Active initially) -->
+                <!-- Item 1 -->
+                <div class="menu-item coffee bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">V60 Pour Over</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Ethically-sourced single origin beans crafted beautifully.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 28</span>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-item coffee bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Spanish Flat White</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Perfect balance of strong espresso with velvety sweet milk.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 26</span>
+                </div>
+                <!-- Item 3 -->
+                <div class="menu-item coffee bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Cold Drip Tower Brew</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Slow-dripped for 12 hours for a clean, fruit-forward taste.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 32</span>
+                </div>
+                <!-- Item 4 -->
+                <div class="menu-item coffee bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Cortado</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Rich extract of espresso cut with an equal part steamed warm milk.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 22</span>
+                </div>
+
+                <!-- Bakery Category (Hidden initially) -->
+                <!-- Item 1 -->
+                <div class="menu-item bakery hidden bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Signature Blueberry Muffin</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Freshly baked, soft, moist, and bursting with local fresh berries.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 18</span>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-item bakery hidden bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Artisanal Pistachio Croissant</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Light, flaky layers filled with rich sweet pistachio butter cream.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 24</span>
+                </div>
+
+                <!-- All Day Dining Category (Hidden initially) -->
+                <!-- Item 1 -->
+                <div class="menu-item all-day hidden bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Avocado Heritage Toast</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Sourdough, whipped feta, heirloom tomatoes, and freshly sliced avocado.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 42</span>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-item all-day hidden bg-stone-900/50 p-6 rounded-2xl border border-stone-800 flex justify-between items-start gap-4 transition duration-300 hover:border-gold-500/30">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg text-white">Truffle Scrambled Eggs</h4>
+                        <p class="text-xs text-stone-400 mt-1 font-light">Creamy slow-cooked eggs on toasted brioche with fresh black truffle paste.</p>
+                    </div>
+                    <span class="text-gold-400 font-bold whitespace-nowrap">AED 48</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL CUSTOMER TESTIMONIALS (Based on Google Reviews provided!) -->
+    <section id="reviews" class="py-24 bg-stone-950 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-bold text-gold-400 tracking-widest uppercase">Verified Guest Feedback</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">What Our Customers Say</h2>
+                <p class="text-stone-400 text-sm mt-4 font-light leading-relaxed">
+                    With an overall score of 4.8, we pride ourselves on incredible hospitality and artisanal coffee recipes in Dubai Creek.
+                </p>
+            </div>
+
+            <!-- Review Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-stone-900/30 border border-stone-800 p-8 rounded-2xl relative" data-aos="fade-right">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gold-500 text-stone-950 font-bold flex items-center justify-center">E</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Ezza</h4>
+                                <span class="text-[11px] text-stone-400">Local Guide • 49 reviews</span>
+                            </div>
+                        </div>
+                        <div class="flex text-amber-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed font-light italic">
+                        "I had such a wonderful experience at Roots Café in Al Seef. The coffee was excellent, rich, smooth, and perfectly made. And the muffin was fresh, soft, and delicious, making it the perfect pairing for a relaxing coffee break. What truly made it special was the heartwarming service."
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-stone-700 font-serif text-6xl select-none">”</span>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-stone-900/30 border border-stone-800 p-8 rounded-2xl relative" data-aos="fade-left">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-stone-800 text-gold-400 font-bold flex items-center justify-center">EA</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Eissa Al Remeithi</h4>
+                                <span class="text-[11px] text-stone-400">Local Guide • 442 reviews</span>
+                            </div>
+                        </div>
+                        <div class="flex text-amber-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed font-light italic">
+                        "The cafe is lovely and quiet. Although it's located in the old Al Seef area, which is itself a beautiful landmark for walking and getting a glimpse of Dubai's past, it's a peaceful place to relax after all your sightseeing. A beautiful hidden gem!"
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-stone-700 font-serif text-6xl select-none">”</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & CONTACT DETAILS -->
+    <footer id="contact" class="bg-stone-950 border-t border-stone-900 pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+            <!-- Col 1: Brand & Vibe -->
+            <div class="lg:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full border border-gold-500 flex items-center justify-center bg-coffee-900/40">
+                        <i data-lucide="coffee" class="w-5 h-5 text-gold-400"></i>
+                    </div>
+                    <span class="text-lg font-bold tracking-widest text-gold-400 uppercase">The Roots Cafe</span>
+                </div>
+                <p class="text-stone-400 text-sm leading-relaxed font-light max-w-sm">
+                    Bringing together historical heritage architecture and modern coffee technology. Come visit and explore Al Seef's most peaceful sanctuary.
+                </p>
+                <!-- Location details badge -->
+                <p class="text-stone-500 text-xs mt-6 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i> Al Seef Marsa - Creek - Al Seef Street, Dubai, UAE
+                </p>
+            </div>
+
+            <!-- Col 2: Operating Hours -->
+            <div class="lg:col-span-4">
+                <h4 class="text-sm font-bold text-gold-400 tracking-wider uppercase mb-6">Opening Hours</h4>
+                <ul class="space-y-3 text-sm text-stone-300 font-light">
+                    <li class="flex justify-between border-b border-stone-900 pb-2">
+                        <span>Monday - Thursday</span>
+                        <span class="font-semibold">10:00 - 22:00</span>
+                    </li>
+                    <li class="flex justify-between border-b border-stone-900 pb-2">
+                        <span>Friday</span>
+                        <span class="font-semibold">10:00 - 23:00</span>
+                    </li>
+                    <li class="flex justify-between border-b border-stone-900 pb-2">
+                        <span>Saturday - Sunday</span>
+                        <span class="font-semibold">10:00 - 23:00</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Direct Navigation -->
+            <div class="lg:col-span-3">
+                <h4 class="text-sm font-bold text-gold-400 tracking-wider uppercase mb-6">Connect & Call</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="tel:+97143338631" class="flex items-center gap-3 p-3 rounded-xl bg-stone-900/50 hover:bg-stone-900 transition border border-stone-800 text-sm">
+                        <i data-lucide="phone-call" class="w-5 h-5 text-gold-400"></i>
+                        <div>
+                            <span class="block text-[10px] text-stone-400 uppercase">Call Directly</span>
+                            <span class="font-bold text-white">+971 4 333 8631</span>
+                        </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-stone-900/50 hover:bg-stone-900 transition border border-stone-800 text-sm">
+                        <i data-lucide="instagram" class="w-5 h-5 text-gold-400"></i>
+                        <div>
+                            <span class="block text-[10px] text-stone-400 uppercase">Follow Instagram</span>
+                            <span class="font-bold text-white">@therootscafe</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-stone-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+            <p>© 2026 The Roots Cafe Dubai. All Rights Reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-stone-300 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-stone-300 transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE RESERVATION MODAL -->
+    <div id="bookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-stone-900 border border-stone-800 p-8 rounded-2xl w-full max-w-md relative animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeBooking()" class="absolute top-4 right-4 text-stone-400 hover:text-white transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white mb-2">Book Your Roots Space</h3>
+            <p class="text-xs text-stone-400 mb-6">Enjoy premium creek scenery with our reserved cozy tables.</p>
+            
+            <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-stone-400 uppercase mb-1.5 font-semibold">Your Name</label>
+                    <input type="text" required class="w-full bg-stone-950 border border-stone-800 focus:border-gold-500 text-sm p-3 rounded-xl outline-none transition text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-stone-400 uppercase mb-1.5 font-semibold">Guests</label>
+                        <select class="w-full bg-stone-950 border border-stone-800 focus:border-gold-500 text-sm p-3 rounded-xl outline-none transition text-white">
+                            <option>1 Person</option>
+                            <option selected>2 People</option>
+                            <option>3 - 4 People</option>
+                            <option>5+ People</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-stone-400 uppercase mb-1.5 font-semibold">Time Slot</label>
+                        <select class="w-full bg-stone-950 border border-stone-800 focus:border-gold-500 text-sm p-3 rounded-xl outline-none transition text-white">
+                            <option>11:00 AM</option>
+                            <option>2:00 PM</option>
+                            <option>5:00 PM</option>
+                            <option>8:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-stone-400 uppercase mb-1.5 font-semibold">Special Request</label>
+                    <input type="text" placeholder="e.g. Creek view table" class="w-full bg-stone-950 border border-stone-800 focus:border-gold-500 text-sm p-3 rounded-xl outline-none transition text-white">
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-400 text-stone-950 font-bold rounded-xl text-sm transition">
+                    Submit Reservation
+                </button>
+            </form>
+
+            <!-- Success notification inside modal -->
+            <div id="bookingSuccess" class="hidden text-center py-6">
+                <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white mb-2">Reservation Submitted!</h4>
+                <p class="text-xs text-stone-400 px-6">We'll text or call you shortly on your provided number to confirm your spot.</p>
+                <button onclick="closeBooking()" class="mt-6 px-6 py-2 bg-stone-800 hover:bg-stone-700 text-white text-xs rounded-full transition">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animations Script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Init Scroll Animations
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Toggle Drawer mobile
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            const icon = document.getElementById('menuIcon');
+            const isOpened = !drawer.classList.contains('translate-x-full');
+            
+            if (isOpened) {
+                drawer.classList.add('translate-x-full');
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                drawer.classList.remove('translate-x-full');
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        // Switch categories dynamically (Tab System)
+        function switchCategory(category) {
+            // Remove active classes
+            document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+                btn.className = 'menu-tab-btn px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition bg-stone-900 text-stone-400 hover:text-white border border-stone-800';
+            });
+            
+            // Set active class
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.className = 'menu-tab-btn px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition bg-gold-500 text-stone-950';
+
+            // Show and hide items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Booking Modal Management
+        function openBooking() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.getElementById('bookingForm').classList.remove('hidden');
+            document.getElementById('bookingSuccess').classList.add('hidden');
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            // Transition view
+            document.getElementById('bookingForm').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.remove('hidden');
+        }
+
+        // Toggle Control Panel
+        function togglePanel() {
+            const panel = document.getElementById('sellerPanel');
+            panel.classList.toggle('opacity-0');
+            panel.classList.toggle('pointer-events-none');
+        }
+
+        // Premium Instant Clean-Code Downloader for Whitelabeling
+        function downloadCleanCode() {
+            // Get original document structure
+            let htmlContent = document.documentElement.outerHTML;
+            
+            // Remove the seller control panel element code before downloading
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlContent, 'text/html');
+            const panel = doc.getElementById('sellerPanel');
+            if (panel) panel.remove();
+            
+            const cleanHtml = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+
+            // Trigger safe clean download
+            const blob = new Blob([cleanHtml], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'roots_cafe_clean.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
+
+```
